@@ -1,159 +1,154 @@
-<div class="modulex-db" id="db-{{id}}" role="region" aria-label="{{ariaLabel}}" data-tone="{{dbTon}}" style="--db-bg:{{dbBgCss}};--db-fg:{{dbFgCss}}">
-  <span class="material-symbols-outlined modulex-db-icon" aria-hidden="true">info</span>
-  <p class="modulex-db-text">{{text}}</p>
-  <a class="modulex-db-cta" href="{{dbHref}}"{{dbHedef}}>
-    <span>{{ctaText}}</span>{{dbYeniSekme}}
-    <span class="material-symbols-outlined mx-flip modulex-db-arrow" aria-hidden="true">arrow_forward</span>
-  </a>
-  {{dbGiris}}
+<div class="modulex-db" id="db-{{id}}" data-tone="{{dbTon}}" style="--db-bg:{{dbBgCss}};--db-fg:{{dbFgCss}}" hidden>
+  <div class="modulex-db-kutu" role="dialog" aria-modal="true" aria-labelledby="db-{{id}}-b" aria-describedby="db-{{id}}-m" aria-label="{{ariaLabel}}">
+    <span class="material-symbols-outlined modulex-db-icon" aria-hidden="true">info</span>
+    <p class="modulex-db-baslik" id="db-{{id}}-b">{{baslik}}</p>
+    <p class="modulex-db-text" id="db-{{id}}-m">{{text}}</p>
+    <div class="modulex-db-eylem">
+      <button type="button" class="modulex-db-ok" data-db-ok>{{okText}}</button>
+      <a class="modulex-db-cta" href="{{dbHref}}"{{dbHedef}}>
+        <span>{{ctaText}}</span>{{dbYeniSekme}}
+        <span class="material-symbols-outlined mx-flip modulex-db-arrow" aria-hidden="true">arrow_forward</span>
+      </a>
+      {{dbGiris}}
+    </div>
+  </div>
 </div>
 {{dbHataBetik}}
 <style>
-  /* demo-bandi — kapatilamaz demo seridi.
-     Yerlesim: sayfa acilinca betik bandi <body>'nin ilk cocuguna tasir (position:sticky, top:0 → tum sayfa boyunca ustte kalir; akista
-     yer tutar, icerigi ezmez). Sabit/yapisik menulerin (position:fixed|sticky; top:0) `top` degeri bant yuksekligi kadar ittirilir ve
-     yukseklik :root'a --mx-demo-bandi-h olarak basilir (menu CSS'i isterse top:var(--mx-demo-bandi-h,0px) kullanabilir). */
+  /* demo-bandi v2 — ilk giriste bir kez cikan demo uyarisi (onay penceresi).
+     Sayfa ustunde kalici serit YOK. Ziyaretci «Anladim» deyince onay saklanir (localStorage + *.webyapar.com cerezi:
+     bir temada onaylayan obur temalarda da gormez). webyapar.com icinde (cerceve/iframe ya da alan adinin kendisi) hic gorunmez. */
   :root {
-    --mx-demo-bandi-h: 48px;
+    --mx-demo-bandi-h: 0px;
   }
   .modulex-db {
     --db-bg: var(--mx-site-text, #1b1b1b);
     --db-fg: var(--mx-site-bg, #ffffff);
     box-sizing: border-box;
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0;
     z-index: 2147483000;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 48px;
-    padding-block: 2px;
-    padding-inline: 16px;
-    background: var(--db-bg);
-    color: var(--db-fg);
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
     font-family: var(--mx-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 0.875rem;
-    line-height: 1.45;
-    text-align: start;
-    animation: mxDbGiris 0.35s ease-out both;
+    animation: mxDbOrtu 0.25s ease-out both;
+  }
+  .modulex-db[hidden] {
+    display: none;
   }
   .modulex-db *,
   .modulex-db *::before,
   .modulex-db *::after {
     box-sizing: border-box;
   }
+  .modulex-db-kutu {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px 22px;
+    border-radius: 18px;
+    background: var(--db-bg);
+    color: var(--db-fg);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: mxDbKutu 0.3s ease-out both;
+  }
   .modulex-db-icon {
-    flex: 0 0 auto;
-    font-size: 20px;
+    display: inline-block;
+    font-size: 36px;
     line-height: 1;
+    margin-block-end: 8px;
+  }
+  .modulex-db-baslik {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.3;
   }
   .modulex-db-text {
-    margin: 0;
-    min-width: 0;
-    flex: 0 1 auto;
-    font-weight: 500;
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.55;
     overflow-wrap: anywhere;
   }
-  .modulex-db .modulex-db-cta {
-    flex: 0 0 auto;
+  .modulex-db-eylem {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .modulex-db .modulex-db-ok {
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--db-fg);
+    color: var(--db-bg);
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .modulex-db .modulex-db-ok:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .modulex-db .modulex-db-cta,
+  .modulex-db .modulex-db-giris {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
     min-height: 44px;
-    min-width: 44px;
-    padding-inline: 4px;
+    padding-inline: 8px;
     color: var(--db-fg) !important;
     font-weight: 700;
+    font-size: 0.9rem;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
     transition: opacity 0.2s ease, gap 0.2s ease;
   }
-  .modulex-db .modulex-db-cta:hover {
+  .modulex-db .modulex-db-cta:hover,
+  .modulex-db .modulex-db-giris:hover {
     opacity: 0.85;
     gap: 8px;
   }
-  .modulex-db .modulex-db-cta:focus-visible {
+  .modulex-db :is(button, a):focus-visible {
     outline: 2px solid var(--db-fg);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
-  .modulex-db-arrow {
-    font-size: 18px;
-    line-height: 1;
-  }
-  /* Üye girişi (v1.1, isteğe bağlı): bant renginde çerçeveli hap; mobilde yalnız simge (yazı ekran okuyucuda kalır) */
-  .modulex-db .modulex-db-giris {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    padding: 4px 12px;
-    margin-inline-start: 6px;
-    border: 1px solid color-mix(in srgb, var(--db-fg) 60%, transparent);
-    border-radius: 999px;
-    color: var(--db-fg) !important;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .modulex-db .modulex-db-giris:hover {
-    background-color: color-mix(in srgb, var(--db-fg) 15%, transparent);
-  }
-  .modulex-db .modulex-db-giris:focus-visible {
-    outline: 2px solid var(--db-fg);
-    outline-offset: 2px;
-  }
+  .modulex-db-arrow,
   .modulex-db-giris-ikon {
     font-size: 18px;
     line-height: 1;
   }
-  @keyframes mxDbGiris {
-    from { opacity: 0; transform: translateY(-100%); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes mxDbOrtu {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes mxDbKutu {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
   }
   @media (max-width: 768px) {
-    /* mobil: metin + baglanti iki satira sarar, tasma yok */
-    .modulex-db {
-      justify-content: space-between;
-      gap: 8px;
-      padding-inline: 12px;
-      font-size: 0.8125rem;
+    .modulex-db-kutu {
+      padding: 24px 18px 18px;
     }
-    .modulex-db-icon {
-      display: none;
-    }
-    .modulex-db-text {
-      flex: 1 1 0;
-    }
-    .modulex-db .modulex-db-cta {
-      max-width: 38%;
-    }
-    .modulex-db .modulex-db-giris {
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0;
-      margin-inline-start: 0;
-    }
-    .modulex-db-giris-yazi {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+    .modulex-db-baslik {
+      font-size: 1.125rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .modulex-db {
+    .modulex-db,
+    .modulex-db-kutu {
       animation: none;
     }
+    .modulex-db .modulex-db-ok,
     .modulex-db .modulex-db-cta,
     .modulex-db .modulex-db-giris {
       transition: none;
@@ -161,70 +156,89 @@
   }
 </style>
 <script>
-  /* demo-bandi — bandi sayfanin en ustune tasir, yuksekligi --mx-demo-bandi-h'ye basar, ustte sabit/yapisik menuleri iter. */
+  /* demo-bandi v2 — onay yoksa ve webyapar.com icinde bakilmiyorsa pencereyi bir kez acar. */
   (function () {
     var kok = document.getElementById("db-{{id}}");
     if (!kok) {
       return;
     }
-    var itilenler = [];
-    var gorulen = [];
+    var ANAHTAR = "mx-demo-onay";
+    var CEREZ = "mx_demo_onay";
 
-    function ustaTasi() {
-      var govde = document.body;
-      if (!govde || kok.parentNode === govde) {
+    function webyaparMi(host) {
+      host = String(host || "").toLowerCase();
+      return host === "webyapar.com" || host === "www.webyapar.com";
+    }
+    function hostAl(adres) {
+      try { return new URL(adres).hostname; } catch (e) { return ""; }
+    }
+    function webyaparIcinde() {
+      if (webyaparMi(location.hostname)) {
+        return true;
+      }
+      var cercevede = false;
+      try { cercevede = window.self !== window.top; } catch (e) { cercevede = true; }
+      if (!cercevede) {
+        return false;
+      }
+      var atalar = location.ancestorOrigins;
+      if (atalar && atalar.length) {
+        for (var i = 0; i < atalar.length; i++) {
+          if (webyaparMi(hostAl(atalar[i]))) { return true; }
+        }
+      }
+      return webyaparMi(hostAl(document.referrer));
+    }
+    function onayliMi() {
+      try { if (localStorage.getItem(ANAHTAR) === "1") { return true; } } catch (e) {}
+      return document.cookie.split(/;\s*/).indexOf(CEREZ + "=1") !== -1;
+    }
+    function onayla() {
+      try { localStorage.setItem(ANAHTAR, "1"); } catch (e) {}
+      var alan = /(^|\.)webyapar\.com$/i.test(location.hostname) ? "; domain=.webyapar.com" : "";
+      document.cookie = CEREZ + "=1; max-age=31536000; path=/; SameSite=Lax" + alan + (location.protocol === "https:" ? "; Secure" : "");
+    }
+
+    if (webyaparIcinde() || onayliMi()) {
+      kok.parentNode.removeChild(kok);
+      return;
+    }
+
+    var ok = kok.querySelector("[data-db-ok]");
+    var onceki = document.activeElement;
+    if (document.body && kok.parentNode !== document.body) {
+      document.body.appendChild(kok);
+    }
+    kok.hidden = false;
+    var eskiTasma = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = "hidden";
+
+    function kapat() {
+      onayla();
+      document.documentElement.style.overflow = eskiTasma;
+      document.removeEventListener("keydown", tus, true);
+      if (kok.parentNode) { kok.parentNode.removeChild(kok); }
+      if (onceki && onceki.focus) { try { onceki.focus(); } catch (e) {} }
+    }
+    function tus(e) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        kapat();
         return;
       }
-      var ilk = document.getElementById("header");
-      if (ilk && ilk.parentNode === govde) {
-        govde.insertBefore(kok, ilk);
-      } else {
-        govde.insertBefore(kok, govde.firstChild);
+      if (e.key !== "Tab") {
+        return;
       }
+      var odak = kok.querySelectorAll("button, a[href]");
+      if (!odak.length) { return; }
+      var ilk = odak[0], son = odak[odak.length - 1];
+      if (e.shiftKey && document.activeElement === ilk) { e.preventDefault(); son.focus(); }
+      else if (!e.shiftKey && document.activeElement === son) { e.preventDefault(); ilk.focus(); }
     }
-
-    function adayMi(el) {
-      if (el === kok || kok.contains(el) || el.nodeType !== 1) {
-        return false;
-      }
-      var cs = window.getComputedStyle(el);
-      if ((cs.position !== "fixed" && cs.position !== "sticky") || cs.display === "none") {
-        return false;
-      }
-      /* yalniz ust cubuklar: top:0 ve alçak (kayan çekmece/örtü değil) */
-      return parseFloat(cs.top) === 0 && el.offsetHeight > 0 && el.offsetHeight <= 200;
+    if (ok) {
+      ok.addEventListener("click", kapat);
+      setTimeout(function () { ok.focus(); }, 50);
     }
-
-    function it() {
-      var h = kok.offsetHeight;
-      document.documentElement.style.setProperty("--mx-demo-bandi-h", h + "px");
-      var liste = document.querySelectorAll("#header *, body > *");
-      for (var i = 0; i < liste.length; i++) {
-        var el = liste[i];
-        if (gorulen.indexOf(el) !== -1) {
-          continue;
-        }
-        if (adayMi(el)) {
-          gorulen.push(el);
-          itilenler.push(el);
-        }
-      }
-      for (var j = 0; j < itilenler.length; j++) {
-        itilenler[j].style.top = h + "px";
-      }
-    }
-
-    ustaTasi();
-    it();
-    window.addEventListener("load", function () {
-      ustaTasi();
-      it();
-      setTimeout(it, 400);
-      setTimeout(it, 1500);
-    });
-    window.addEventListener("resize", it);
-    if (window.ResizeObserver) {
-      new window.ResizeObserver(it).observe(kok);
-    }
+    document.addEventListener("keydown", tus, true);
   })();
 </script>

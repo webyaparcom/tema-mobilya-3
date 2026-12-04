@@ -143,3 +143,23 @@ html = html
   .replaceAll("{{fbbas}}", () => bas)
   .replaceAll("{{fbgovde}}", () => govde);
 if (BOS) html = "";
+
+/* Kırık taraması (g-20261203-9dd0, 3 Ara 2026): «yukarı çık» bağlantısı işleyicisiz <a href="#"> idi — yalnız tarayıcının # kaydırmasına
+   dayanıyordu; kaydırılamayan kısa sayfada (gizlilik vb.) görünür tepkisi yoktu (ölü düğme). İşaretlenir (data-mx-yukari); sayfa
+   kaydırılabiliyorsa yumuşak (azaltılmış harekette anında) tepeye kaydırır, kaydırılamıyorsa düğme gizlenir. JS yoksa # davranışı aynen. */
+if (html) {
+  /* 4 Ara: etiket topLabel ile özelleştirilebilir (alt-sertifika, alt-uc-kart …) → sınıfı «-yukari» ile biten bağlantı da işaretlenir */
+  html = html.replace(/<a class="([^"]*)" href="#" aria-label="([^"]*)"/g, function (m, c, l) { return l === "@back-to-top@" || /-yukari$/.test(c) ? m + " data-mx-yukari" : m; });
+  if (html.indexOf("data-mx-yukari") > -1) {
+    /* kaydırma kabı sitede body de olabilir (body{height:100%;overflow:auto}) → window + scrollingElement + body denenir */
+    html += "<script>(function(){if(window.mxYukariKur)return;window.mxYukariKur=1;" +
+      "function k(){var o=[];[document.scrollingElement,document.documentElement,document.body].forEach(function(e){if(e&&o.indexOf(e)<0)o.push(e);});return o;}" +
+      "function g(){var u=window.scrollY>0;k().forEach(function(e){if(e.scrollTop>0||e.scrollHeight>e.clientHeight+8)u=true;});" +
+      "var a=document.querySelectorAll('[data-mx-yukari]');for(var i=0;i<a.length;i++)a[i].style.display=u?'':'none';}" +
+      "document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('[data-mx-yukari]'):null;if(!a)return;e.preventDefault();" +
+      "var z=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches,b=z?'auto':'smooth';window.scrollTo({top:0,left:0,behavior:b});" +
+      "k().forEach(function(x){if(x.scrollTop>0&&x.scrollTo)x.scrollTo({top:0,left:0,behavior:b});});});" +
+      "g();window.addEventListener('load',g);window.addEventListener('resize',g);setTimeout(g,1200);setTimeout(g,3500);" +
+      "if(window.ResizeObserver&&document.body){var r=new ResizeObserver(g);r.observe(document.body);for(var c=0;c<document.body.children.length;c++)r.observe(document.body.children[c]);}})();</script>";
+  }
+}

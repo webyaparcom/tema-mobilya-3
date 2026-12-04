@@ -44,6 +44,15 @@ dbSet("dbHedef", dbDis ? ' target="_blank" rel="noopener noreferrer"' : "");
 dbSet("dbYeniSekme", dbDis ? '<span class="mx-visually-hidden"> ' + dbEsc(wmPickLang(dbDes.newTabText, dbLang)) + "</span>" : "");
 dbSet("text", dbEsc(wmPickLang(dbDes.text, dbLang)));
 dbSet("ctaText", dbEsc(wmPickLang(dbDes.ctaText, dbLang)));
+/* v2: onay penceresi basligi ve onay dugmesi (eski kayitlarda alan yoksa ontanimli) */
+var DB_ONTANIM = {
+  baslik: { tr: "Demo site", en: "Demo site", ar: "موقع تجريبي", de: "Demo-Website", ru: "Демо-сайт" },
+  okText: { tr: "Anladım", en: "Got it", ar: "فهمت", de: "Verstanden", ru: "Понятно" }
+};
+["baslik", "okText"].forEach(function (k) {
+  var v = String(wmPickLang(dbDes[k], dbLang) || "").trim() || DB_ONTANIM[k][dbLang] || DB_ONTANIM[k].tr;
+  dbSet(k, dbEsc(v));
+});
 dbSet("ariaLabel", dbEsc(wmPickLang(dbDes.ariaLabel, dbLang)));
 /* CTA metni ya da baglantisi bossa baglanti hic cizilmez */
 if (!dbHref || !wmPickLang(dbDes.ctaText, dbLang)) {

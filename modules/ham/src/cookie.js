@@ -9,6 +9,10 @@
  *   Ayni sozlesme footer/cerez-banner'da; sayfada o modul varsa ([data-mx-cookie]) bu dosya bant cizmez.
  * - Riza degistirme/geri alma: yuzen cerez dugmesi, sayfadaki [data-mx-cerez-tercih] baglantisi ya da
  *   window.mxCerezTercihAc(). MX_CEREZ_SURUM artinca ya da 12 ay sonra yeniden sorulur.
+ * - Yuzen dugmeyi gizleme (25 Kas 2026; ayni gun TUM sitelerde varsayilan): render <meta name="mx-cerez-simge" content="gizle">
+ *   basar (services/webmaker/cerezAyar.js — yalniz setting.cerezSimgeGizle:false olan sitede basmaz); meta varken karar
+ *   sonrasi yuzen dugme cizilmez. Geri alma yolu sayfadaki [data-mx-cerez-tercih] baglantisi (render footer'a ekler ya da
+ *   footer-1 desing.cerezTercih) ve window.mxCerezTercihAc() — ikisi de acik kalir. Meta yoksa davranis eskisiyle ayni.
  * - Eski "cookieConsent=true" cerezi (reddet secenegi olmayan tek dugme) riza SAYILMAZ; yalniz "tumunu kabul"de yazilir.
  *
  * Dil kaynagi (oncelik):
@@ -31,7 +35,7 @@ var MX_CEREZ_KATLAR = [
 
 var MX_COOKIE_I18N = {
   "cookingtext": {
-    "tr": "Size daha iyi hizmet sunabilmek için kvkk'na uygun ve sınırlı şekilde verilerinizi topluyoruz. Veri ve çerez politikamızı inceleyebilirsiniz.",
+    "tr": "Size daha iyi hizmet sunabilmek için verilerinizi KVKK'ya uygun ve sınırlı şekilde topluyoruz. Veri ve çerez politikamızı inceleyebilirsiniz.",
     "ar": "من أجل تقديم خدمة أفضل لك، نجمع بياناتك وفقًا لـ KVKK وبشكل محدود. يمكنك الاطلاع على سياسة البيانات وملفات تعريف الارتباط الخاصة بنا.",
     "de": "Um Ihnen einen besseren Service bieten zu können, erheben wir Ihre Daten gemäß KVKK und in begrenztem Umfang. Sie können unsere Daten- und Cookie-Richtlinie einsehen.",
     "en": "In order to provide you with a better service, we collect your data in accordance with KVKK and in a limited way. You can review our data and cookie policy.",
@@ -395,8 +399,21 @@ function mxCerezKutulardan() {
   return s;
 }
 
-/** Yuzen "cerez tercihleri" dugmesi — karar verildikten sonra gorunur */
+/** Site ayari: yuzen dugme gizli mi? (<meta name="mx-cerez-simge" content="gizle">; yoksa false) */
+function mxCerezSimgeGizli() {
+  try {
+    var m = document.querySelector('meta[name="mx-cerez-simge"]');
+    return !!(m && String(m.getAttribute("content") || "").toLowerCase() === "gizle");
+  } catch (e) {
+    return false;
+  }
+}
+
+/** Yuzen "cerez tercihleri" dugmesi — karar verildikten sonra gorunur (site ayari gizlemiyorsa) */
 function mxCerezYeniden(goster) {
+  if (goster && mxCerezSimgeGizli()) {
+    goster = false;
+  }
   var b = document.querySelector(".cookie-reopen");
   if (!b && goster) {
     b = document.createElement("button");
@@ -440,10 +457,17 @@ function mxCerezAlanAyarla() {
   }
   var r = banner.getBoundingClientRect();
   /* yükseklik + alt boşluk (viewport altından uzaklık) + FAB/gölge için 16px nefes */
-  var alt = Math.max(0, window.innerHeight - r.bottom);
+  /* Alt boşluk CSS `bottom` değerinden okunur (innerHeight farkı değil): mobilde adres çubuğu kayınca innerHeight oynar,
+     eski ölçüm bantla birlikte kalıcı fazla boşluk yazabiliyordu. */
+  var alt = (window.getComputedStyle ? parseFloat(window.getComputedStyle(banner).bottom) : 0) || 0;
   root.style.setProperty("--mx-cookie-pad", Math.ceil(r.height + alt + 16) + "px");
 }
 window.addEventListener("resize", mxCerezAlanAyarla);
+window.addEventListener("orientationchange", mxCerezAlanAyarla);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", mxCerezAlanAyarla);
+/* Güvenlik ağı: bant DOM'dan her yolla çıkarsa (rıza, başka betik, bfcache geri dönüşü) boşluk değişkeni kalmaz */
+window.addEventListener("pageshow", mxCerezAlanAyarla);
+document.addEventListener("mx:cerez-riza", function () { setTimeout(mxCerezAlanAyarla, 0); });
 
 function mxCerezDugmeler(ortaEtiket, ortaIslev) {
   var t = mxCookieEsc;
