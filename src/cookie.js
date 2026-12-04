@@ -10,7 +10,7 @@ var MX_CEREZ_KATLAR = [
 
 var MX_COOKIE_I18N = {
   "cookingtext": {
-    "tr": "Size daha iyi hizmet sunabilmek için kvkk'na uygun ve sınırlı şekilde verilerinizi topluyoruz. Veri ve çerez politikamızı inceleyebilirsiniz.",
+    "tr": "Size daha iyi hizmet sunabilmek için verilerinizi KVKK'ya uygun ve sınırlı şekilde topluyoruz. Veri ve çerez politikamızı inceleyebilirsiniz.",
     "ar": "من أجل تقديم خدمة أفضل لك، نجمع بياناتك وفقًا لـ KVKK وبشكل محدود. يمكنك الاطلاع على سياسة البيانات وملفات تعريف الارتباط الخاصة بنا.",
     "de": "Um Ihnen einen besseren Service bieten zu können, erheben wir Ihre Daten gemäß KVKK und in begrenztem Umfang. Sie können unsere Daten- und Cookie-Richtlinie einsehen.",
     "en": "In order to provide you with a better service, we collect your data in accordance with KVKK and in a limited way. You can review our data and cookie policy.",
@@ -375,7 +375,20 @@ function mxCerezKutulardan() {
 }
 
 
+function mxCerezSimgeGizli() {
+  try {
+    var m = document.querySelector('meta[name="mx-cerez-simge"]');
+    return !!(m && String(m.getAttribute("content") || "").toLowerCase() === "gizle");
+  } catch (e) {
+    return false;
+  }
+}
+
+
 function mxCerezYeniden(goster) {
+  if (goster && mxCerezSimgeGizli()) {
+    goster = false;
+  }
   var b = document.querySelector(".cookie-reopen");
   if (!b && goster) {
     b = document.createElement("button");
@@ -417,10 +430,16 @@ function mxCerezAlanAyarla() {
   }
   var r = banner.getBoundingClientRect();
   
-  var alt = Math.max(0, window.innerHeight - r.bottom);
+  
+  var alt = (window.getComputedStyle ? parseFloat(window.getComputedStyle(banner).bottom) : 0) || 0;
   root.style.setProperty("--mx-cookie-pad", Math.ceil(r.height + alt + 16) + "px");
 }
 window.addEventListener("resize", mxCerezAlanAyarla);
+window.addEventListener("orientationchange", mxCerezAlanAyarla);
+if (window.visualViewport) window.visualViewport.addEventListener("resize", mxCerezAlanAyarla);
+
+window.addEventListener("pageshow", mxCerezAlanAyarla);
+document.addEventListener("mx:cerez-riza", function () { setTimeout(mxCerezAlanAyarla, 0); });
 
 function mxCerezDugmeler(ortaEtiket, ortaIslev) {
   var t = mxCookieEsc;

@@ -2,146 +2,136 @@
 
   
   :root {
-    --mx-demo-bandi-h: 48px;
+    --mx-demo-bandi-h: 0px;
   }
   .h0000-db {
     --db-bg: var(--mx-site-text, #1b1b1b);
     --db-fg: var(--mx-site-bg, #ffffff);
     box-sizing: border-box;
-    position: sticky;
-    top: 0;
+    position: fixed;
+    inset: 0;
     z-index: 2147483000;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 10px;
-    width: 100%;
-    min-height: 48px;
-    padding-block: 2px;
-    padding-inline: 16px;
-    background: var(--db-bg);
-    color: var(--db-fg);
+    padding: 16px;
+    background: rgba(0, 0, 0, 0.55);
     font-family: var(--mx-font-sans, system-ui, -apple-system, "Segoe UI", sans-serif);
-    font-size: 0.875rem;
-    line-height: 1.45;
-    text-align: start;
-    animation: mxDbGiris 0.35s ease-out both;
+    animation: mxDbOrtu 0.25s ease-out both;
+  }
+  .h0000-db[hidden] {
+    display: none;
   }
   .h0000-db *,
   .h0000-db *::before,
   .h0000-db *::after {
     box-sizing: border-box;
   }
+  .h0000-db-kutu {
+    width: 100%;
+    max-width: 440px;
+    padding: 28px 24px 22px;
+    border-radius: 18px;
+    background: var(--db-bg);
+    color: var(--db-fg);
+    text-align: center;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+    animation: mxDbKutu 0.3s ease-out both;
+  }
   .h0000-db-icon {
-    flex: 0 0 auto;
-    font-size: 20px;
+    display: inline-block;
+    font-size: 36px;
     line-height: 1;
+    margin-block-end: 8px;
+  }
+  .h0000-db-baslik {
+    margin: 0 0 8px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    line-height: 1.3;
   }
   .h0000-db-text {
-    margin: 0;
-    min-width: 0;
-    flex: 0 1 auto;
-    font-weight: 500;
+    margin: 0 0 20px;
+    font-size: 0.95rem;
+    line-height: 1.55;
     overflow-wrap: anywhere;
   }
-  .h0000-db .h0000-db-cta {
-    flex: 0 0 auto;
+  .h0000-db-eylem {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+  .h0000-db .h0000-db-ok {
+    min-height: 48px;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 12px;
+    background: var(--db-fg);
+    color: var(--db-bg);
+    font: inherit;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+  }
+  .h0000-db .h0000-db-ok:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .h0000-db .h0000-db-cta,
+  .h0000-db .h0000-db-giris {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
     gap: 4px;
     min-height: 44px;
-    min-width: 44px;
-    padding-inline: 4px;
+    padding-inline: 8px;
     color: var(--db-fg) !important;
     font-weight: 700;
+    font-size: 0.9rem;
     text-decoration: underline;
     text-underline-offset: 3px;
     cursor: pointer;
     transition: opacity 0.2s ease, gap 0.2s ease;
   }
-  .h0000-db .h0000-db-cta:hover {
+  .h0000-db .h0000-db-cta:hover,
+  .h0000-db .h0000-db-giris:hover {
     opacity: 0.85;
     gap: 8px;
   }
-  .h0000-db .h0000-db-cta:focus-visible {
+  .h0000-db :is(button, a):focus-visible {
     outline: 2px solid var(--db-fg);
-    outline-offset: 2px;
-    border-radius: 4px;
+    outline-offset: 3px;
+    border-radius: 8px;
   }
-  .h0000-db-arrow {
-    font-size: 18px;
-    line-height: 1;
-  }
-  
-  .h0000-db .h0000-db-giris {
-    flex: 0 0 auto;
-    display: inline-flex;
-    align-items: center;
-    gap: 4px;
-    min-height: 32px;
-    padding: 4px 12px;
-    margin-inline-start: 6px;
-    border: 1px solid color-mix(in srgb, var(--db-fg) 60%, transparent);
-    border-radius: 999px;
-    color: var(--db-fg) !important;
-    font-weight: 700;
-    text-decoration: none;
-    white-space: nowrap;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-  }
-  .h0000-db .h0000-db-giris:hover {
-    background-color: color-mix(in srgb, var(--db-fg) 15%, transparent);
-  }
-  .h0000-db .h0000-db-giris:focus-visible {
-    outline: 2px solid var(--db-fg);
-    outline-offset: 2px;
-  }
+  .h0000-db-arrow,
   .h0000-db-giris-ikon {
     font-size: 18px;
     line-height: 1;
   }
-  @keyframes mxDbGiris {
-    from { opacity: 0; transform: translateY(-100%); }
-    to { opacity: 1; transform: translateY(0); }
+  @keyframes mxDbOrtu {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes mxDbKutu {
+    from { opacity: 0; transform: translateY(12px) scale(0.98); }
+    to { opacity: 1; transform: none; }
   }
   @media (max-width: 768px) {
-    
-    .h0000-db {
-      justify-content: space-between;
-      gap: 8px;
-      padding-inline: 12px;
-      font-size: 0.8125rem;
+    .h0000-db-kutu {
+      padding: 24px 18px 18px;
     }
-    .h0000-db-icon {
-      display: none;
-    }
-    .h0000-db-text {
-      flex: 1 1 0;
-    }
-    .h0000-db .h0000-db-cta {
-      max-width: 38%;
-    }
-    .h0000-db .h0000-db-giris {
-      justify-content: center;
-      min-width: 44px;
-      min-height: 44px;
-      padding: 0;
-      margin-inline-start: 0;
-    }
-    .h0000-db-giris-yazi {
-      position: absolute;
-      width: 1px;
-      height: 1px;
-      overflow: hidden;
-      clip: rect(0 0 0 0);
-      white-space: nowrap;
+    .h0000-db-baslik {
+      font-size: 1.125rem;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .h0000-db {
+    .h0000-db,
+    .h0000-db-kutu {
       animation: none;
     }
+    .h0000-db .h0000-db-ok,
     .h0000-db .h0000-db-cta,
     .h0000-db .h0000-db-giris {
       transition: none;
@@ -273,7 +263,7 @@
   .f0000-alt-cekmece-bag:hover { color: color-mix(in srgb, var(--mx-site-primary, #2563eb) 70%, var(--mx-site-text, #111318)); text-decoration: underline; text-underline-offset: 4px; }
   .f0000-alt-cekmece-bag[aria-current="page"] { color: color-mix(in srgb, var(--mx-site-primary, #2563eb) 70%, var(--mx-site-text, #111318)); font-weight: 700; }
   .f0000-alt-cekmece-logo { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
-  .f0000-alt-cekmece-logo img { width: auto; max-height: 48px; }
+  .f0000-alt-cekmece-logo img { width: auto; height: auto; max-height: 48px; object-fit: contain; flex-shrink: 0; }
   .f0000-alt-cekmece-ad { font-family: var(--mx-font-heading, inherit); font-size: 1.4rem; font-weight: 800; letter-spacing: -0.02em; line-height: 1.1; }
   .f0000-alt-cekmece-bbaslik { margin-block-end: 14px; color: color-mix(in srgb, var(--mx-site-primary, #2563eb) 70%, var(--mx-site-text, #111318)); font-size: 0.8rem; font-weight: 800; letter-spacing: 0.12em; text-transform: uppercase; }
   .f0000-alt-cekmece-sayfalar, .f0000-alt-cekmece-baglantilar, .f0000-alt-cekmece-iletisim, .f0000-alt-cekmece-yasal { display: grid; gap: 9px; }
